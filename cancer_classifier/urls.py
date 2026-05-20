@@ -8,8 +8,9 @@ from .views import (
     HealthTopicDetailView,
     )
 urlpatterns = [
-     path('', views.dashboard, name='dashboard'),
+    path('', views.dashboard, name='dashboard'),
     path('cancer-detect/', views.predict_cancer, name='index'),
+    path('metrics/', views.metrics_dashboard, name='metrics'),
     path('user-images/', UserImagesView.as_view(), name='user_images'),
     path('bot/', ChatListView.as_view(), name='bot'),  
     path('about-us/', views.AboutUs, name='about-us'),

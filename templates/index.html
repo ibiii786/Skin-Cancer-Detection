@@ -34,19 +34,73 @@
     </form>
 
     {% if result %}
-    <div class="result-section mt-5 text-center">
-        <h3>Prediction Result</h3>
+    <div class="result-section mt-5 card p-4 shadow rounded">
+        <h3 class="text-center mb-4 text-secondary">🔍 AI Clinical Assessment Results</h3>
 
-        {% if uploaded_image_url %}
-        <img src="{{ uploaded_image_url }}" class="img-thumbnail mb-3" style="max-height: 300px;" alt="Uploaded Image">
-        {% endif %}
+        <div class="row align-items-center mb-4">
+            <!-- Original Image -->
+            <div class="col-md-6 text-center mb-3 mb-md-0">
+                <h5 class="text-muted">Original Skin Lesion</h5>
+                {% if uploaded_image_url %}
+                <img src="{{ uploaded_image_url }}" class="img-thumbnail rounded shadow-sm" style="max-height: 280px; width: auto; object-fit: contain;" alt="Uploaded Lesion Image">
+                {% endif %}
+            </div>
 
-        <p class="fs-4 fw-bold" style="color: {% if result == 'Cancer Detected' %}#e74c3c{% else %}#2ecc71{% endif %};">
-            {{ result }}
-        </p>
-        {% if result == 'Cancer Detected' and cancer_type %}
-        <p><strong>Cancer Type:</strong> {{ cancer_type }}</p>
-        {% endif %}
+            <!-- Grad-CAM Visual Heatmap -->
+            <div class="col-md-6 text-center">
+                <h5 class="text-muted">Grad-CAM Spatial Focus</h5>
+                {% if gradcam_image_url %}
+                <img src="{{ gradcam_image_url }}" class="img-thumbnail rounded shadow-sm border-danger" style="max-height: 280px; width: auto; object-fit: contain;" alt="Grad-CAM Activation Heatmap">
+                {% else %}
+                <div class="d-flex align-items-center justify-content-center bg-light border rounded" style="height: 280px;">
+                    <p class="text-muted p-3">Grad-CAM analysis is only supported for loaded TensorFlow conv2D activation maps.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="border-top pt-4">
+            <div class="row text-center mb-3">
+                <div class="col-md-6">
+                    <span class="fs-5 text-muted">Diagnostic Finding:</span>
+                    <p class="fs-3 fw-bold m-0" style="color: {% if result == 'Cancer Detected' %}#e74c3c{% else %}#2ecc71{% endif %};">
+                        {{ result }}
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <span class="fs-5 text-muted">Classification Category:</span>
+                    <p class="fs-3 fw-bold text-dark m-0">{{ cancer_type }}</p>
+                </div>
+            </div>
+
+            {% if confidence %}
+            <div class="mb-4">
+                <div class="d-flex justify-content-between mb-1">
+                    <span class="fw-semibold text-muted">Model Inference Confidence</span>
+                    <span class="fw-bold text-primary">{{ confidence }}%</span>
+                </div>
+                <div class="progress" style="height: 18px; border-radius: 9px; overflow: hidden; background-color: #e9ecef;">
+                    <div class="progress-bar {% if result == 'Cancer Detected' %}bg-danger{% else %}bg-success{% endif %} progress-bar-striped progress-bar-animated" 
+                         role="progressbar" 
+                         style="width: {{ confidence }}%;" 
+                         aria-valuenow="{{ confidence }}" 
+                         aria-valuemin="0" 
+                         aria-valuemax="100">
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if safety_note %}
+            <div class="alert {% if confidence >= 75 %}alert-info{% elif confidence >= 60 %}alert-warning{% else %}alert-danger{% endif %} d-flex align-items-center rounded shadow-sm m-0" role="alert">
+                <span class="fs-4 me-3">🩺</span>
+                <div>
+                    <h6 class="alert-heading fw-bold m-0">Clinical Safety Notice</h6>
+                    <p class="m-0 small">{{ safety_note }}</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
     </div>
     {% endif %}
 </div>
