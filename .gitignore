@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+venv/
+venv311/
+env/
+.env/
+.venv/
+
+# Django
+*.log
+*.pot
+db.sqlite3
+/media/
+/staticfiles/
+
+# Environment variables / secrets
+.env
+*.env
+
+# Model file (508 MB – exceeds GitHub 100 MB limit, keep local only)
+*.h5
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Migrations (keep these – comment out line below if you want to exclude them)
+# */migrations/
