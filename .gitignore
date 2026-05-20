@@ -12,6 +12,10 @@ env/
 .env/
 .venv/
 
+# Embedded Python installations
+python311/
+python*/
+
 # Django
 *.log
 *.pot
