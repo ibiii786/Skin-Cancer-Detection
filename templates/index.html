@@ -101,6 +101,91 @@
             </div>
             {% endif %}
         </div>
+
+        {% if handcrafted %}
+        <div class="border-top mt-4 pt-4">
+            <h5 class="text-center mb-3 fw-semibold" style="color:#1f618d;">🛠 Handcrafted Clinical Feature Extraction (ABCD Criteria)</h5>
+            <div class="row g-4 text-center">
+                <div class="col-6 col-md-3">
+                    <div class="p-3 rounded shadow-sm h-100" style="background:rgba(31,97,141,0.08); border:1px solid rgba(31,97,141,0.2);">
+                        <div class="fw-bold fs-4 mb-1" style="color:#1f618d;">{% widthratio handcrafted.asymmetry 1 100 %}%</div>
+                        <div class="progress mb-2" style="height:10px;border-radius:5px;">
+                            <div class="progress-bar" style="width:{% widthratio handcrafted.asymmetry 1 100 %}%;background:#1f618d;"></div>
+                        </div>
+                        <small class="text-muted fw-medium">Asymmetry (A)</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 rounded shadow-sm h-100" style="background:rgba(17,122,101,0.08); border:1px solid rgba(17,122,101,0.2);">
+                        <div class="fw-bold fs-4 mb-1" style="color:#117a65;">{% widthratio handcrafted.border_irregularity 1 100 %}%</div>
+                        <div class="progress mb-2" style="height:10px;border-radius:5px;">
+                            <div class="progress-bar" style="width:{% widthratio handcrafted.border_irregularity 1 100 %}%;background:#117a65;"></div>
+                        </div>
+                        <small class="text-muted fw-medium">Border Irregularity (B)</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 rounded shadow-sm h-100" style="background:rgba(183,110,0,0.08); border:1px solid rgba(183,110,0,0.2);">
+                        <div class="fw-bold fs-4 mb-1" style="color:#b76e00;">{% widthratio handcrafted.color_variance 1 100 %}%</div>
+                        <div class="progress mb-2" style="height:10px;border-radius:5px;">
+                            <div class="progress-bar" style="width:{% widthratio handcrafted.color_variance 1 100 %}%;background:#b76e00;"></div>
+                        </div>
+                        <small class="text-muted fw-medium">Color Variance (C)</small>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 rounded shadow-sm h-100" style="background:rgba(169,50,38,0.08); border:1px solid rgba(169,50,38,0.2);">
+                        <div class="fw-bold fs-4 mb-1" style="color:#a93226;">{% widthratio handcrafted.diameter 1 100 %}%</div>
+                        <div class="progress mb-2" style="height:10px;border-radius:5px;">
+                            <div class="progress-bar" style="width:{% widthratio handcrafted.diameter 1 100 %}%;background:#a93226;"></div>
+                        </div>
+                        <small class="text-muted fw-medium">Diameter (D)</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if traditional_predictions %}
+        <div class="border-top mt-4 pt-4">
+            <h5 class="text-center mb-3 fw-semibold" style="color:#117a65;">📊 Traditional ML Ensemble Predictions</h5>
+            <p class="text-center text-muted small mb-3">Five scikit-learn classifiers trained on handcrafted ABCD features (HAM10000 reference distribution)</p>
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered align-middle mb-0">
+                    <thead style="background:rgba(17,122,101,0.12);">
+                        <tr>
+                            <th class="fw-semibold">Classifier</th>
+                            <th class="fw-semibold text-center">Prediction</th>
+                            <th class="fw-semibold text-center">Confidence</th>
+                            <th class="fw-semibold text-center">Confidence Bar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for name, pred in traditional_predictions.items %}
+                        <tr>
+                            <td class="fw-medium">{{ name }}</td>
+                            <td class="text-center">
+                                {% if pred.prediction == 'Malignant' %}
+                                <span class="badge rounded-pill" style="background:#e74c3c;font-size:0.85rem;padding:0.4em 0.9em;">⚠ Malignant</span>
+                                {% else %}
+                                <span class="badge rounded-pill" style="background:#2ecc71;font-size:0.85rem;padding:0.4em 0.9em;">✔ Benign</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center fw-bold">{{ pred.confidence }}%</td>
+                            <td style="min-width:120px;">
+                                <div class="progress" style="height:10px;border-radius:5px;">
+                                    <div class="progress-bar {% if pred.prediction == 'Malignant' %}bg-danger{% else %}bg-success{% endif %}"
+                                         style="width:{{ pred.confidence }}%;"></div>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+
     </div>
     {% endif %}
 </div>

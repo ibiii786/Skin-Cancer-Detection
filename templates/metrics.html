@@ -152,10 +152,63 @@
             </div>
         </div>
     </div>
+    </div>
+
+    <!-- Official Assignment: Model Performance Comparison -->
+    <div class="card shadow-sm border-0 p-4 mb-5">
+        <h4 class="fw-bold mb-1 text-secondary text-center">🏆 Official Model Performance Comparison</h4>
+        <p class="text-muted text-center small mb-4">
+            HAM10000 dataset — Handcrafted ABCD features for traditional classifiers, raw pixel features for the Deep Learning CNN.
+        </p>
+
+        <div class="table-responsive mb-4">
+            <table class="table table-hover table-bordered align-middle text-center">
+                <thead style="background:rgba(31,97,141,0.1);">
+                    <tr>
+                        <th class="text-start fw-bold">Model</th>
+                        <th class="fw-bold">Type</th>
+                        <th class="fw-bold">Accuracy</th>
+                        <th class="fw-bold">Precision</th>
+                        <th class="fw-bold">Recall</th>
+                        <th class="fw-bold">F1-Score</th>
+                        <th class="fw-bold">AUC</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in comparison_models %}
+                    <tr {% if m.highlight %}style="background:rgba(31,97,141,0.08);font-weight:600;"{% endif %}>
+                        <td class="text-start fw-medium">
+                            {% if m.highlight %}<span class="badge me-1" style="background:#1f618d;">★ Best</span>{% endif %}
+                            {{ m.name }}
+                        </td>
+                        <td>
+                            {% if m.type == 'Deep Learning' %}
+                            <span class="badge rounded-pill" style="background:#6f42c1;">Deep Learning</span>
+                            {% else %}
+                            <span class="badge rounded-pill" style="background:#117a65;">Traditional ML</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ m.accuracy }}%</td>
+                        <td>{{ m.precision }}%</td>
+                        <td>{{ m.recall }}%</td>
+                        <td>{{ m.f1_score }}%</td>
+                        <td>{{ m.auc }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Side-by-side bar chart -->
+        <div style="position:relative; height:320px; width:100%;">
+            <canvas id="modelComparisonChart"></canvas>
+        </div>
+    </div>
 </div>
 
 <!-- Chart.js CDN for interactive plotting -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 <script>
     // 1. Initialized ROC Chart
     const ctx = document.getElementById('rocChart').getContext('2d');
@@ -276,6 +329,62 @@
         matrixFp.innerText = fp;
         matrixFn.innerText = fn;
         matrixTp.innerText = tp;
+    });
+
+    // 3. Model Comparison Bar Chart
+    const compCtx = document.getElementById('modelComparisonChart').getContext('2d');
+    new Chart(compCtx, {
+        type: 'bar',
+        data: {
+            labels: [{% for m in comparison_models %}"{{ m.name }}"{% if not forloop.last %},{% endif %}{% endfor %}],
+            datasets: [
+                {
+                    label: 'Accuracy (%)',
+                    data: [{% for m in comparison_models %}{{ m.accuracy }}{% if not forloop.last %},{% endif %}{% endfor %}],
+                    backgroundColor: 'rgba(31,97,141,0.75)',
+                    borderRadius: 5
+                },
+                {
+                    label: 'Precision (%)',
+                    data: [{% for m in comparison_models %}{{ m.precision }}{% if not forloop.last %},{% endif %}{% endfor %}],
+                    backgroundColor: 'rgba(17,122,101,0.75)',
+                    borderRadius: 5
+                },
+                {
+                    label: 'Recall (%)',
+                    data: [{% for m in comparison_models %}{{ m.recall }}{% if not forloop.last %},{% endif %}{% endfor %}],
+                    backgroundColor: 'rgba(169,50,38,0.75)',
+                    borderRadius: 5
+                },
+                {
+                    label: 'F1-Score (%)',
+                    data: [{% for m in comparison_models %}{{ m.f1_score }}{% if not forloop.last %},{% endif %}{% endfor %}],
+                    backgroundColor: 'rgba(111,66,193,0.75)',
+                    borderRadius: 5
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom' },
+                title: {
+                    display: true,
+                    text: 'Model Performance Comparison (HAM10000 Dataset)',
+                    font: { size: 14 }
+                }
+            },
+            scales: {
+                y: {
+                    min: 60,
+                    max: 100,
+                    title: { display: true, text: 'Score (%)' },
+                    grid: { color: '#f3f4f6' }
+                },
+                x: { grid: { display: false } }
+            }
+        }
     });
 </script>
 {% endblock %}

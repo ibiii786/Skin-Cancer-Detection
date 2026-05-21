@@ -28,30 +28,31 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'about-us' %}">About</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'accounts:contact-us' %}">Contact</a></li>
-                        <li class="nav-item"><a href="{% url 'skincondition_list' %}" class="nav-link"><i
-                                    class="fas fa-user me-2"></i>Skin Conditions</a></li>
-                        <li class="nav-item"><a href="{% url 'healthtopic_list' %}" class="nav-link"><i
-                                    class="fas fa-user me-2"></i>Health Topics</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'metrics' %}">ML Performance</a></li>
-                        <li class="nav-item dropdown  ">
-                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                aria-expanded="false">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-center">
+                        <li class="nav-item"><a class="nav-link px-3 fw-medium" href="/">Home</a></li>
+                        <li class="nav-item"><a class="nav-link px-3 fw-medium" href="{% url 'about-us' %}">About</a></li>
+                        <li class="nav-item"><a class="nav-link px-3 fw-bold text-primary" href="{% url 'index' %}" style="background-color: rgba(255,255,255,0.25); border-radius: 20px;">Diagnosis</a></li>
+                        <li class="nav-item"><a class="nav-link px-3 fw-medium" href="{% url 'metrics' %}">ML Performance</a></li>
+                        
+                        <!-- Resources Dropdown -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle px-3 fw-medium" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Resources
+                            </a>
+                            <ul class="dropdown-menu shadow border-0">
+                                <li><a class="dropdown-item py-2" href="{% url 'skincondition_list' %}"><i class="fas fa-notes-medical me-2 text-primary"></i>Skin Conditions</a></li>
+                                <li><a class="dropdown-item py-2" href="{% url 'healthtopic_list' %}"><i class="fas fa-book-open me-2 text-primary"></i>Health Topics</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- Quick Links Dropdown -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle px-3 fw-medium" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                                 Quick Links
                             </a>
-                            <ul class="dropdown-menu">
-                                <li class="nav-item"><a href="{% url 'index' %}" class="nav-link"><i
-                                            class="fas fa-diagnoses me-2"></i>Diagnosis</a></li>
-                                <li class="nav-item"><a href="{% url 'user_images' %}" class="nav-link"><i
-                                            class="fas fa-image me-2"></i>Uploaded Images</a></li>
-                                <li class="nav-item"><a href="{% url 'bot' %}" class="nav-link"><i
-                                            class="fas fa-user me-2"></i>Bot</a></li>
-                                <li class="nav-item"><a href="{% url 'metrics' %}" class="nav-link"><i
-                                            class="fas fa-chart-bar me-2"></i>ML Performance</a></li>
-
+                            <ul class="dropdown-menu shadow border-0">
+                                <li><a class="dropdown-item py-2" href="{% url 'user_images' %}"><i class="fas fa-image me-2 text-primary"></i>Uploaded Images</a></li>
+                                <li><a class="dropdown-item py-2" href="{% url 'accounts:contact-us' %}"><i class="fas fa-envelope me-2 text-primary"></i>Contact Us</a></li>
                             </ul>
                         </li>
                     </ul>
@@ -102,8 +103,229 @@
         </ul>
     </footer>
 
+    <!-- MODERN FLOATING CHATBOT WIDGET -->
+    <div id="skin-chat-launcher" onclick="toggleSkinChat()" class="shadow-lg d-flex align-items-center justify-content-center text-white" style="position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, rgb(100, 160, 230), rgb(130, 180, 236)); cursor: pointer; z-index: 9999; font-size: 28px; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); animation: chatPulse 2s infinite;">
+        🩺
+    </div>
+
+    <div id="skin-chat-box" class="card shadow-lg d-none" style="position: fixed; bottom: 100px; right: 30px; width: 360px; height: 480px; z-index: 9999; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0, 0, 0, 0.08); font-family: sans-serif; display: flex; flex-direction: column;">
+        <!-- Header -->
+        <div class="card-header text-white d-flex align-items-center justify-content-between py-3" style="background: linear-gradient(135deg, rgb(100, 160, 230), rgb(130, 180, 236)); border-bottom: none;">
+            <div class="d-flex align-items-center">
+                <span class="fs-4 me-2">🩺</span>
+                <div>
+                    <h6 class="m-0 fw-bold">Skin Care Assistant</h6>
+                    <span style="font-size: 0.75rem; opacity: 0.9;">AI Screening Support • Local</span>
+                </div>
+            </div>
+            <button type="button" class="btn-close btn-close-white" aria-label="Close" onclick="toggleSkinChat()"></button>
+        </div>
+
+        <!-- Chat Area -->
+        <div id="skin-chat-body" class="card-body p-3 bg-light" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem;">
+            <!-- Bot Welcome -->
+            <div class="d-flex gap-2 align-items-start">
+                <div class="rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 32px; height: 32px; background: rgb(130, 180, 236); flex-shrink: 0; font-size: 14px;">🩺</div>
+                <div class="p-2 rounded bg-white shadow-sm" style="max-width: 80%; border-radius: 0 8px 8px 8px !important;">
+                    <p class="m-0">Hello! I am your Skin Care Assistant 🩺. Ask me anything about skin cancer, prevention, symptoms (ABCDE rule), or how to use our AI classifier.</p>
+                </div>
+            </div>
+
+            <!-- Quick Suggestions -->
+            <div id="skin-chat-suggestions" class="d-flex flex-wrap gap-1 mt-2">
+                <button onclick="sendQuickQuery('ABCDE symptoms')" class="btn btn-outline-primary btn-sm rounded-pill py-1 px-2" style="font-size: 0.75rem;">🔍 ABCDE rule</button>
+                <button onclick="sendQuickQuery('How to prevent skin cancer')" class="btn btn-outline-primary btn-sm rounded-pill py-1 px-2" style="font-size: 0.75rem;">☀️ Sun prevention</button>
+                <button onclick="sendQuickQuery('How to use this app')" class="btn btn-outline-primary btn-sm rounded-pill py-1 px-2" style="font-size: 0.75rem;">📱 App guide</button>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="card-footer p-2 bg-white border-top">
+            <form id="skin-chat-form" onsubmit="handleSkinWidgetSubmit(event)" class="d-flex gap-2">
+                <input type="text" id="skin-chat-input" class="form-control form-control-sm rounded-pill border-light-subtle px-3" placeholder="Type a skin health question..." autocomplete="off" required style="font-size: 0.9rem;">
+                <button type="submit" class="btn btn-primary btn-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 34px; height: 34px; background: rgb(100, 160, 230); border: none; flex-shrink: 0;">
+                    <i class="fas fa-paper-plane" style="font-size: 12px;"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scoped Styles for widget -->
+    <style>
+        @keyframes chatPulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(130, 180, 236, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(130, 180, 236, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(130, 180, 236, 0); }
+        }
+        #skin-chat-launcher:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        #skin-chat-body::-webkit-scrollbar {
+            width: 4px;
+        }
+        #skin-chat-body::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        #skin-chat-body::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.1);
+            border-radius: 4px;
+        }
+    </style>
+
+    <!-- Interactive Chatbot Logic -->
+    <script>
+        function toggleSkinChat() {
+            const box = document.getElementById("skin-chat-box");
+            if (box.classList.contains("d-none")) {
+                box.classList.remove("d-none");
+                // Scroll to bottom
+                const body = document.getElementById("skin-chat-body");
+                body.scrollTop = body.scrollHeight;
+            } else {
+                box.classList.add("d-none");
+            }
+        }
+
+        function sendQuickQuery(query) {
+            document.getElementById("skin-chat-input").value = query;
+            document.getElementById("skin-chat-form").requestSubmit();
+        }
+
+        function handleSkinWidgetSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById("skin-chat-input");
+            const query = input.value.trim();
+            if (!query) return;
+
+            // Clear input
+            input.value = "";
+
+            // 1. Add User Message
+            addMessageToWidget(query, "outgoing");
+
+            // Hide suggestions after first query
+            const suggestions = document.getElementById("skin-chat-suggestions");
+            if (suggestions) suggestions.style.display = "none";
+
+            // 2. Add Loading Indicator
+            const loaderDiv = addMessageToWidget("", "loading");
+
+            // 3. Get response from local engine after a realistic natural typing delay
+            setTimeout(() => {
+                const response = getLocalWidgetResponse(query);
+                loaderDiv.innerHTML = `<p class="m-0">${response.replace(/\n/g, '<br>')}</p>`;
+                loaderDiv.classList.remove("bg-white", "loading");
+                loaderDiv.style.background = "#eef4fb";
+                
+                const body = document.getElementById("skin-chat-body");
+                body.scrollTop = body.scrollHeight;
+            }, 600);
+        }
+
+        function addMessageToWidget(text, type) {
+            const body = document.getElementById("skin-chat-body");
+            const row = document.createElement("div");
+            row.className = "d-flex gap-2 align-items-start " + (type === "outgoing" ? "justify-content-end" : "");
+
+            let innerHTML = "";
+            if (type !== "outgoing") {
+                innerHTML += `<div class="rounded-circle d-flex align-items-center justify-content-center text-white" style="width: 32px; height: 32px; background: rgb(130, 180, 236); flex-shrink: 0; font-size: 14px;">🩺</div>`;
+            }
+
+            if (type === "loading") {
+                innerHTML += `
+                    <div class="p-2 rounded shadow-sm bg-white loading" style="max-width: 80%; border-radius: 0 8px 8px 8px !important; display: flex; gap: 4px; align-items: center; min-height: 38px;">
+                        <span class="spinner-grow spinner-grow-sm text-secondary" style="width: 6px; height: 6px; animation-duration: 0.6s;"></span>
+                        <span class="spinner-grow spinner-grow-sm text-secondary" style="width: 6px; height: 6px; animation-duration: 0.6s; animation-delay: 0.15s;"></span>
+                        <span class="spinner-grow spinner-grow-sm text-secondary" style="width: 6px; height: 6px; animation-duration: 0.6s; animation-delay: 0.3s;"></span>
+                    </div>`;
+            } else {
+                const bubbleStyle = type === "outgoing" 
+                    ? "background: rgb(100, 160, 230); color: white; border-radius: 8px 0 8px 8px !important;"
+                    : "background: white; color: black; border-radius: 0 8px 8px 8px !important;";
+                innerHTML += `<div class="p-2 rounded shadow-sm" style="max-width: 80%; ${bubbleStyle}"><p class="m-0">${text.replace(/\n/g, '<br>')}</p></div>`;
+            }
+
+            row.innerHTML = innerHTML;
+            body.appendChild(row);
+            body.scrollTop = body.scrollHeight;
+
+            // Return the bubble div for updating if loading
+            return row.querySelector(".p-2");
+        }
+
+        // Lightweight scoped matcher mapped exactly to our knowledge base rules
+        function getLocalWidgetResponse(message) {
+            const kb = [
+                {
+                    keywords: ["hello", "hi", "hey", "salam", "greet", "start"],
+                    response: "Hello! I'm your Skin Cancer Assistant 🩺. You can ask me about skin cancer types, symptoms, prevention, treatment, or how to use this detection tool."
+                },
+                {
+                    keywords: ["what is skin cancer", "define skin cancer", "skin cancer meaning", "about skin cancer"],
+                    response: "Skin cancer is the abnormal growth of skin cells, most often caused by overexposure to ultraviolet (UV) radiation from sunlight. It is highly treatable when caught early."
+                },
+                {
+                    keywords: ["type", "kinds", "forms", "categories", "different"],
+                    response: "The three main types of skin cancer are:\n\n1. Basal Cell Carcinoma (BCC) – Slow-growing, rarely spreads.\n2. Squamous Cell Carcinoma (SCC) – Can spread if untreated.\n3. Melanoma – Most dangerous type, can spread rapidly.\n\nThis app classifies lesions as either Benign or Malignant."
+                },
+                {
+                    keywords: ["benign", "non-cancerous", "not cancer", "harmless"],
+                    response: "A benign lesion is non-cancerous. It does not invade nearby tissue or spread. Examples include harmless moles and cysts."
+                },
+                {
+                    keywords: ["malignant", "cancerous", "dangerous", "serious"],
+                    response: "A malignant lesion is cancerous. Malignant cells can invade nearby tissues and spread to other organs. Early detection is critical."
+                },
+                {
+                    keywords: ["symptom", "sign", "look like", "appearance", "abcde", "warning", "spot"],
+                    response: "Common signs follow the ABCDE rule:\n\nA – Asymmetry: One half doesn't match the other.\nB – Border: Irregular, ragged, or blurred edges.\nC – Colour: Multiple shades of brown, black, red.\nD – Diameter: Larger than 6 mm.\nE – Evolving: Any change in size, shape, colour.\n\nSee a dermatologist immediately if you notice these."
+                },
+                {
+                    keywords: ["cause", "reason", "why", "uv", "sun", "radiation", "risk factor"],
+                    response: "Main causes and risk factors include:\n\n• Overexposure to UV radiation (sunlight/tanning beds)\n• Fair skin or light eyes\n• History of severe sunburns\n• Family history of skin cancer"
+                },
+                {
+                    keywords: ["prevent", "avoid", "protection", "sunscreen", "safe", "reduce risk"],
+                    response: "To reduce your risk:\n\n☀️ Apply broad-spectrum sunscreen (SPF 30+) daily.\n🧢 Wear protective clothing and sunglasses.\n🌳 Seek shade between 10 am and 4 pm.\n🚫 Avoid tanning beds entirely."
+                },
+                {
+                    keywords: ["treat", "cure", "treatment", "surgery", "therapy"],
+                    response: "Treatment options depend on stage:\n\n• Surgery (excision) – Removes the tumor.\n• Mohs surgery – Precise extraction for high-risk areas.\n• Cryotherapy – Freezing precancerous spots."
+                },
+                {
+                    keywords: ["upload", "image", "photo", "scan", "detect", "analyse", "analyze", "predict", "test", "how to use", "use the app"],
+                    response: "How to use the detection tool:\n\n1️⃣ Click 'Diagnosis' in the top navigation.\n2️⃣ Upload a clear close-up photo of the lesion.\n3️⃣ Click Submit — our AI model will classify it as Benign or Malignant.\n\n⚠️ Note: This tool is for educational screening. Always consult a dermatologist for medical diagnoses."
+                },
+                {
+                    keywords: ["accurate", "accuracy", "reliable", "correct", "trust", "how good"],
+                    response: "Our AI model is trained on standard labeled dermatology datasets to classify lesions as Benign or Malignant.\n\nAlways use this app as a first-step screening tool and confirm any concerning result with a certified dermatologist."
+                },
+                {
+                    keywords: ["doctor", "dermatologist", "specialist", "consult", "hospital"],
+                    response: "See a dermatologist if:\n\n🔴 A mole changes size, shape, or color.\n🔴 A lesion bleeds, itches, or doesn't heal.\n🔴 The AI model predicts 'Malignant'.\n🔴 You want a professional full-body check."
+                },
+                {
+                    keywords: ["thank", "thanks", "appreciated", "helpful", "great"],
+                    response: "You're very welcome! Stay sun-safe and let me know if you need anything else! 😊☀️"
+                },
+                {
+                    keywords: ["bye", "goodbye", "exit", "see you"],
+                    response: "Goodbye! Take care of your skin and remember to wear sunscreen every single day! 🌞"
+                }
+            ];
+
+            const lower = message.toLowerCase();
+            for (const entry of kb) {
+                if (entry.keywords.some(kw => lower.includes(kw))) {
+                    return entry.response;
+                }
+            }
+            return "I'm here to help with skin cancer screening questions! Try asking about:\n\n• Types of skin cancer (melanoma, BCC, SCC)\n• Symptoms (the ABCDE warning signs)\n• Causes and UV prevention tips\n• How to use our AI diagnosis tool\n• When to see a dermatologist";
+        }
+    </script>
+
     <!-- JS -->
-    <script src="{% static 'js/robot.js' %}"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
