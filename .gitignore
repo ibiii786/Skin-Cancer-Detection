@@ -40,3 +40,7 @@ Thumbs.db
 
 # Migrations (keep these – comment out line below if you want to exclude them)
 # */migrations/
+
+# one-click launcher runtime files
+launcher/*.log
+launcher/ready.json

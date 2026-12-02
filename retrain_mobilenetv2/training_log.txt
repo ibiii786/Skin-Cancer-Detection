@@ -1,0 +1,90 @@
+[07:46:07] found 1434 images: benign 1041, malignant 393
+[07:46:07] split: train 1003, val 215, test 216
+[07:46:11] images loaded into memory
+[07:46:12] class weights: {0: np.float64(0.6888736263736264), 1: np.float64(1.8236363636363637)}
+Downloading data from https://storage.googleapis.com/tensorflow/keras-applications/mobilenet_v2/mobilenet_v2_weights_tf_dim_ordering_tf_kernels_1.0_224_no_top.h5
+
+[1m      0/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m0s[0m 0s/step
+[1m  32768/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m16s[0m 2us/step
+[1m  90112/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m10s[0m 1us/step
+[1m 188416/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m7s[0m 1us/step 
+[1m 458752/9406464[0m [37m━━━━━━━━━━━━━━━━━━━━[0m [1m4s[0m 0us/step
+[1m 786432/9406464[0m [32m━[0m[37m━━━━━━━━━━━━━━━━━━━[0m [1m2s[0m 0us/step
+[1m1032192/9406464[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m1040384/9406464[0m [32m━━[0m[37m━━━━━━━━━━━━━━━━━━[0m [1m3s[0m 0us/step
+[1m1867776/9406464[0m [32m━━━[0m[37m━━━━━━━━━━━━━━━━━[0m [1m1s[0m 0us/step
+[1m2637824/9406464[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m1s[0m 0us/step
+[1m2654208/9406464[0m [32m━━━━━[0m[37m━━━━━━━━━━━━━━━[0m [1m1s[0m 0us/step
+[1m3129344/9406464[0m [32m━━━━━━[0m[37m━━━━━━━━━━━━━━[0m [1m1s[0m 0us/step
+[1m3751936/9406464[0m [32m━━━━━━━[0m[37m━━━━━━━━━━━━━[0m [1m1s[0m 0us/step
+[1m4128768/9406464[0m [32m━━━━━━━━[0m[37m━━━━━━━━━━━━[0m [1m1s[0m 0us/step
+[1m4612096/9406464[0m [32m━━━━━━━━━[0m[37m━━━━━━━━━━━[0m [1m0s[0m 0us/step
+[1m5013504/9406464[0m [32m━━━━━━━━━━[0m[37m━━━━━━━━━━[0m [1m0s[0m 0us/step
+[1m5292032/9406464[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m0s[0m 0us/step
+[1m5619712/9406464[0m [32m━━━━━━━━━━━[0m[37m━━━━━━━━━[0m [1m0s[0m 0us/step
+[1m5881856/9406464[0m [32m━━━━━━━━━━━━[0m[37m━━━━━━━━[0m [1m0s[0m 0us/step
+[1m6209536/9406464[0m [32m━━━━━━━━━━━━━[0m[37m━━━━━━━[0m [1m0s[0m 0us/step
+[1m6586368/9406464[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m0s[0m 0us/step
+[1m6963200/9406464[0m [32m━━━━━━━━━━━━━━[0m[37m━━━━━━[0m [1m0s[0m 0us/step
+[1m7307264/9406464[0m [32m━━━━━━━━━━━━━━━[0m[37m━━━━━[0m [1m0s[0m 0us/step
+[1m7634944/9406464[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m0s[0m 0us/step
+[1m7880704/9406464[0m [32m━━━━━━━━━━━━━━━━[0m[37m━━━━[0m [1m0s[0m 0us/step
+[1m8290304/9406464[0m [32m━━━━━━━━━━━━━━━━━[0m[37m━━━[0m [1m0s[0m 0us/step
+[1m8536064/9406464[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m8830976/9406464[0m [32m━━━━━━━━━━━━━━━━━━[0m[37m━━[0m [1m0s[0m 0us/step
+[1m9076736/9406464[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m9404416/9406464[0m [32m━━━━━━━━━━━━━━━━━━━[0m[37m━[0m [1m0s[0m 0us/step
+[1m9406464/9406464[0m [32m━━━━━━━━━━━━━━━━━━━━[0m[37m[0m [1m2s[0m 0us/step
+[07:46:16] stage 1: training new output layer (pretrained network frozen)
+Epoch 1/8
+32/32 - 43s - 1s/step - accuracy: 0.5613 - auc: 0.5812 - loss: 0.7460 - recall: 0.5345 - val_accuracy: 0.6186 - val_auc: 0.7435 - val_loss: 0.6324 - val_recall: 0.7119
+Epoch 2/8
+32/32 - 25s - 766ms/step - accuracy: 0.6281 - auc: 0.6937 - loss: 0.6430 - recall: 0.6436 - val_accuracy: 0.7860 - val_auc: 0.8048 - val_loss: 0.4965 - val_recall: 0.5254
+Epoch 3/8
+32/32 - 23s - 711ms/step - accuracy: 0.6979 - auc: 0.7390 - loss: 0.6045 - recall: 0.6327 - val_accuracy: 0.7349 - val_auc: 0.8429 - val_loss: 0.5434 - val_recall: 0.7966
+Epoch 4/8
+32/32 - 24s - 749ms/step - accuracy: 0.6800 - auc: 0.7423 - loss: 0.6107 - recall: 0.6836 - val_accuracy: 0.8000 - val_auc: 0.8469 - val_loss: 0.4757 - val_recall: 0.6441
+Epoch 5/8
+32/32 - 22s - 693ms/step - accuracy: 0.6989 - auc: 0.7637 - loss: 0.5834 - recall: 0.6364 - val_accuracy: 0.7674 - val_auc: 0.8466 - val_loss: 0.4846 - val_recall: 0.6780
+Epoch 6/8
+32/32 - 22s - 673ms/step - accuracy: 0.7218 - auc: 0.7822 - loss: 0.5663 - recall: 0.7055 - val_accuracy: 0.8093 - val_auc: 0.8432 - val_loss: 0.4610 - val_recall: 0.6610
+Epoch 7/8
+32/32 - 41s - 1s/step - accuracy: 0.7418 - auc: 0.8080 - loss: 0.5370 - recall: 0.6764 - val_accuracy: 0.8093 - val_auc: 0.8508 - val_loss: 0.4420 - val_recall: 0.6102
+Epoch 8/8
+32/32 - 21s - 664ms/step - accuracy: 0.7129 - auc: 0.7832 - loss: 0.5649 - recall: 0.7091 - val_accuracy: 0.7907 - val_auc: 0.8540 - val_loss: 0.4711 - val_recall: 0.6949
+[07:49:56] stage 2: fine-tuning top 40 layers
+Epoch 1/14
+32/32 - 40s - 1s/step - accuracy: 0.7328 - auc: 0.8055 - loss: 0.5496 - recall: 0.6916 - val_accuracy: 0.8279 - val_auc: 0.8622 - val_loss: 0.4451 - val_recall: 0.6780
+Epoch 2/14
+32/32 - 37s - 1s/step - accuracy: 0.7488 - auc: 0.8221 - loss: 0.5176 - recall: 0.6909 - val_accuracy: 0.8326 - val_auc: 0.8739 - val_loss: 0.4315 - val_recall: 0.7119
+Epoch 3/14
+32/32 - 41s - 1s/step - accuracy: 0.7687 - auc: 0.8288 - loss: 0.5131 - recall: 0.7527 - val_accuracy: 0.8419 - val_auc: 0.8774 - val_loss: 0.3940 - val_recall: 0.5763
+Epoch 4/14
+32/32 - 41s - 1s/step - accuracy: 0.7607 - auc: 0.8158 - loss: 0.5243 - recall: 0.6836 - val_accuracy: 0.7721 - val_auc: 0.8761 - val_loss: 0.5216 - val_recall: 0.8475
+Epoch 5/14
+32/32 - 42s - 1s/step - accuracy: 0.7607 - auc: 0.8340 - loss: 0.5009 - recall: 0.7600 - val_accuracy: 0.8419 - val_auc: 0.8884 - val_loss: 0.4205 - val_recall: 0.7119
+Epoch 6/14
+32/32 - 40s - 1s/step - accuracy: 0.7807 - auc: 0.8349 - loss: 0.5007 - recall: 0.7018 - val_accuracy: 0.8512 - val_auc: 0.8910 - val_loss: 0.4111 - val_recall: 0.7119
+Epoch 7/14
+32/32 - 41s - 1s/step - accuracy: 0.7777 - auc: 0.8556 - loss: 0.4781 - recall: 0.7855 - val_accuracy: 0.8140 - val_auc: 0.8909 - val_loss: 0.4676 - val_recall: 0.7966
+Epoch 8/14
+32/32 - 41s - 1s/step - accuracy: 0.7976 - auc: 0.8604 - loss: 0.4663 - recall: 0.7600 - val_accuracy: 0.8326 - val_auc: 0.8919 - val_loss: 0.4413 - val_recall: 0.7627
+Epoch 9/14
+32/32 - 42s - 1s/step - accuracy: 0.7866 - auc: 0.8719 - loss: 0.4465 - recall: 0.7600 - val_accuracy: 0.8605 - val_auc: 0.8919 - val_loss: 0.3969 - val_recall: 0.7288
+Epoch 10/14
+32/32 - 41s - 1s/step - accuracy: 0.8146 - auc: 0.8743 - loss: 0.4415 - recall: 0.7455 - val_accuracy: 0.7953 - val_auc: 0.8926 - val_loss: 0.5000 - val_recall: 0.8814
+Epoch 11/14
+32/32 - 41s - 1s/step - accuracy: 0.8156 - auc: 0.8901 - loss: 0.4224 - recall: 0.7964 - val_accuracy: 0.8419 - val_auc: 0.8985 - val_loss: 0.4119 - val_recall: 0.7458
+Epoch 12/14
+32/32 - 43s - 1s/step - accuracy: 0.8146 - auc: 0.8872 - loss: 0.4242 - recall: 0.7927 - val_accuracy: 0.7814 - val_auc: 0.8833 - val_loss: 0.5133 - val_recall: 0.8475
+Epoch 13/14
+32/32 - 40s - 1s/step - accuracy: 0.7797 - auc: 0.8732 - loss: 0.4501 - recall: 0.7927 - val_accuracy: 0.8372 - val_auc: 0.8937 - val_loss: 0.4077 - val_recall: 0.7288
+Epoch 14/14
+32/32 - 41s - 1s/step - accuracy: 0.8245 - auc: 0.9012 - loss: 0.4044 - recall: 0.8073 - val_accuracy: 0.8326 - val_auc: 0.8925 - val_loss: 0.4396 - val_recall: 0.8136
+[07:59:37] chosen threshold on validation (Youden J): 0.351
+[07:59:45] saved D:\Projects\Skin Cancer Cell Detection\Skin-Cancer-Dection-Web-main\skin_lesion_mobilenetv2.keras
+[07:59:45] NEW model (test set, chosen threshold): {"threshold": 0.351, "accuracy": 73.1, "sensitivity": 81.4, "specificity": 70.1, "precision": 50.5, "f1_score": 62.3, "auc_roc": 0.855, "confusion_matrix": {"tp": 48, "fn": 11, "fp": 47, "tn": 110}}
+[07:59:45] NEW model (test set, threshold 0.5):    {"threshold": 0.5, "accuracy": 79.6, "sensitivity": 69.5, "specificity": 83.4, "precision": 61.2, "f1_score": 65.1, "auc_roc": 0.855, "confusion_matrix": {"tp": 41, "fn": 18, "fp": 26, "tn": 131}}
+[07:59:45] OLD model (test set, threshold 0.5):    {"threshold": 0.5, "accuracy": 85.6, "sensitivity": 55.9, "specificity": 96.8, "precision": 86.8, "f1_score": 68.0, "auc_roc": 0.877, "confusion_matrix": {"tp": 33, "fn": 26, "fp": 5, "tn": 152}}
+[07:59:45] DONE
+exit code 0

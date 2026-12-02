@@ -60,6 +60,13 @@
         </div>
 
         <div class="border-top pt-4">
+            <h5 class="text-center mb-3 fw-semibold text-primary">🧠 Deep Learning Prediction ({{ model_name }})</h5>
+            {% if malignant_probability is not None %}
+            <p class="text-center text-muted small mb-3">
+                Malignancy probability: <b>{{ malignant_probability }}%</b>
+                &middot; flagged as malignant at {{ model_threshold }}% or above
+            </p>
+            {% endif %}
             <div class="row text-center mb-3">
                 <div class="col-md-6">
                     <span class="fs-5 text-muted">Diagnostic Finding:</span>

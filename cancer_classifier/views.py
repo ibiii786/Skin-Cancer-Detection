@@ -15,12 +15,6 @@ from django.urls import reverse_lazy
 from django.utils import timezone
 import json
 from .models import SkinCondition, HealthTopic
-import tensorflow as tf
-from .features import extract_handcrafted_features
-from sklearn.svm import SVC
-from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
-from sklearn.neighbors import KNeighborsClassifier
-from sklearn.naive_bayes import GaussianNB
 
 model = None
 model_loaded = False
@@ -62,6 +56,10 @@ def get_traditional_models():
         y_ref = np.array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1])
         
         # Instantiate 5 required classifiers
+        from sklearn.svm import SVC
+        from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
+        from sklearn.neighbors import KNeighborsClassifier
+        from sklearn.naive_bayes import GaussianNB
         svm_model = SVC(probability=True, kernel='rbf', C=1.0, random_state=42)
         rf_model = RandomForestClassifier(n_estimators=50, max_depth=4, random_state=42)
         knn_model = KNeighborsClassifier(n_neighbors=3)
@@ -87,14 +85,27 @@ def get_traditional_models():
         print(f"Warning: Failed to train traditional ML models: {e}")
     return traditional_models
 
+# Lowered from 0.5 to 0.3: catches ~71% of cancers instead of ~57% with about the same overall accuracy
+MODEL_THRESHOLD = 0.3
+MODEL_NAME = 'Custom CNN'
+
 def get_model():
-    global model, model_loaded
+    global model, model_loaded, MODEL_THRESHOLD, MODEL_NAME
     if model_loaded:
         return model
     try:
         from tensorflow.keras.models import load_model
+        new_model_path = os.path.join(settings.BASE_DIR, 'skin_lesion_mobilenetv2.keras')
+        metrics_path = os.path.join(settings.BASE_DIR, 'model_metrics.json')
         model_path = os.path.join(settings.BASE_DIR, 'skin_lesion_classifier.h5')
-        if os.path.exists(model_path):
+        if os.path.exists(new_model_path):
+            # Retrained MobileNetV2 (see train_mobilenet.py); threshold was chosen on the validation set
+            model = load_model(new_model_path, compile=False)
+            MODEL_NAME = 'MobileNetV2 CNN'
+            if os.path.exists(metrics_path):
+                with open(metrics_path) as f:
+                    MODEL_THRESHOLD = float(json.load(f).get('threshold', 0.5))
+        elif os.path.exists(model_path):
             model = load_model(model_path)
         else:
             print(f"Warning: Model not found at {model_path}. Please run the Jupyter notebook to generate it.")
@@ -115,7 +126,36 @@ def preprocess_image(img_path):
     image_array = np.expand_dims(image_array, axis=0)  # Shape: (1, 224, 224, 3)
     return image_array
 
+def make_gradcam_heatmap_mobilenet(img_array, model):
+    """Grad-CAM for the retrained MobileNetV2 model (nested base network)."""
+    import tensorflow as tf
+    try:
+        rescale = model.get_layer('to_minus1_1')
+        base = next(l for l in model.layers if l.name.startswith('mobilenetv2'))
+        gap = model.get_layer('gap')
+        head = model.get_layer('malignant_prob')
+        x = rescale(tf.convert_to_tensor(img_array, dtype=tf.float32))
+        with tf.GradientTape() as tape:
+            conv_outputs = base(x, training=False)
+            tape.watch(conv_outputs)
+            preds = head(gap(conv_outputs))
+            class_channel = preds[:, 0]
+        grads = tape.gradient(class_channel, conv_outputs)
+        pooled_grads = tf.reduce_mean(grads, axis=(0, 1, 2))
+        heatmap = tf.squeeze(conv_outputs[0] @ pooled_grads[..., tf.newaxis])
+        heatmap = tf.maximum(heatmap, 0)
+        max_val = tf.math.reduce_max(heatmap)
+        if max_val > 0:
+            heatmap = heatmap / max_val
+        return heatmap.numpy().astype('float32')
+    except Exception as e:
+        print(f"Error generating Grad-CAM heatmap: {e}")
+        return None
+
 def make_gradcam_heatmap(img_array, model, last_conv_layer_name="conv2d_2", pred_index=None):
+    import tensorflow as tf
+    if any(l.name == 'to_minus1_1' for l in model.layers):
+        return make_gradcam_heatmap_mobilenet(img_array, model)
     try:
         # Perform sequential forward pass layer-by-layer in a GradientTape to record intermediates
         x = tf.convert_to_tensor(img_array, dtype=tf.float32)
@@ -197,6 +237,7 @@ def predict_cancer(request):
     safety_note = None
     handcrafted = None
     traditional_predictions = None
+    malignant_probability = None
 
     if request.method == 'POST':
         form = ImageUploadForm(request.POST, request.FILES)
@@ -214,6 +255,7 @@ def predict_cancer(request):
                 image_array = preprocess_image(img_path)
 
                 # Extract Handcrafted Features (ABCD criteria) for display
+                from .features import extract_handcrafted_features
                 handcrafted = extract_handcrafted_features(img_path)
 
                 # --- STEP 1: Deep Learning CNN Prediction ---
@@ -234,11 +276,12 @@ def predict_cancer(request):
                         # For blending: always express as P(malignant)
                         cnn_raw_score = float(prediction[0][1]) if prediction.shape[-1] > 1 else raw_score
                     else:
-                        predicted_class = 1 if raw_score > 0.5 else 0
+                        predicted_class = 1 if raw_score >= MODEL_THRESHOLD else 0
                         confidence_val = raw_score if predicted_class == 1 else (1.0 - raw_score)
                         cnn_raw_score = raw_score  # P(malignant)
 
                     confidence = round(confidence_val * 100, 1)
+                    malignant_probability = round(cnn_raw_score * 100, 1)
                     cancer_classes = {0: 'Benign', 1: 'Malignant'}
                     cancer_type = cancer_classes.get(predicted_class, "Unknown Type")
                     result = 'Cancer Detected' if predicted_class != 0 else 'No Cancer'
@@ -326,6 +369,9 @@ def predict_cancer(request):
         'safety_note': safety_note,
         'handcrafted': handcrafted,
         'traditional_predictions': traditional_predictions,
+        'model_name': MODEL_NAME,
+        'model_threshold': round(MODEL_THRESHOLD * 100, 1),
+        'malignant_probability': malignant_probability,
     })
 
 class UserImagesView(LoginRequiredMixin, ListView):

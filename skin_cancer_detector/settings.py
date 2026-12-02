@@ -139,3 +139,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/accounts/login/'
+
+# One-click launcher (launcher/start.py): a random token generated on every launch.
+# When set, /accounts/demo-login/?token=<token> signs the browser into the "demo" account.
+# Empty when the server is started any other way, which turns that page off.
+import os
+DEMO_LOGIN_TOKEN = os.environ.get('SKIN_DEMO_TOKEN', '')

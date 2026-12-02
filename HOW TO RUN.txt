@@ -1,0 +1,65 @@
+SKIN CANCER DETECTION - HOW TO RUN
+==================================
+
+Nothing needs to be installed beforehand. The first start downloads everything
+it needs by itself (Python, the AI libraries and the trained AI model).
+
+FIRST TIME
+----------
+1. Download the project:
+   on https://github.com/ibiii786/Skin-Cancer-Detection click the green
+   "Code" button, then "Download ZIP".
+2. Right-click the downloaded ZIP file and choose "Extract All...", then
+   click "Extract". (Do not run anything from inside the ZIP.)
+3. Open the extracted folder and double-click:
+
+       Start Skin Cancer Detection.bat
+
+4. If a blue box says "Windows protected your PC", click "More info",
+   then "Run anyway". This only happens because the file came from the internet.
+5. A black window opens and prepares everything by itself.
+   The FIRST start needs the internet and takes about 10-30 minutes
+   (it downloads about 1.2 GB: Python, TensorFlow and the 533 MB AI model).
+   If Windows asks "Do you want to allow this app to make changes to your
+   device?", click "Yes".
+6. Google Chrome opens on the Diagnosis page, already signed in.
+   (If Chrome is not installed it is installed automatically; if that is not
+   possible, Microsoft Edge is used.)
+
+USING IT
+--------
+- Diagnosis > "Choose File" > pick a skin image > "Submit".
+- Example images are in the "Sample Images" folder
+  (sorted into "benign" and "malignant" by their real diagnosis).
+- Keep the black window open while using the website.
+- When finished, close the black window. That stops the website.
+
+NEXT TIMES
+----------
+Just double-click "Start Skin Cancer Detection.bat" again.
+No downloads are needed any more and it starts in about a minute.
+
+WHERE THINGS ARE STORED
+-----------------------
+- Python and the AI libraries: %LOCALAPPDATA%\SkinCancerDetection
+  (a short folder, because TensorFlow's file paths are too long for most
+  download folders). Delete that folder to remove them again.
+- The trained model is downloaded into this folder as skin_lesion_classifier.h5
+  (it is too big for GitHub's normal files, so it is kept on the GitHub
+  "Releases" page: model-v1).
+
+WHAT ELSE IS IN THIS FOLDER
+---------------------------
+- Skin Lession : a small set of training images (benign / malignant).
+- skin-cancer-classify.ipynb : the notebook used to train the model.
+- Skin Cancer Detection - Project Report.pdf : the project report.
+- train_traditional_models.py, train_mobilenet.py : extra training scripts.
+
+IF SOMETHING GOES WRONG
+-----------------------
+The black window explains what happened. Starting the .bat again continues
+where it stopped. Details are saved in:
+    launcher\launcher.log
+    launcher\server.log
+
+Note: this is a student project and a support tool, not a medical diagnosis.
